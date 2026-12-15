@@ -1,0 +1,12 @@
+{
+  "diffusion_models/ltx-2.5-22b-dev-transformer-bf16.safetensors": "792a2bad501ca03262c0bc2ce7a2949e85b142ce18e30894aad5bc849c8e7584",
+  "text_encoders/gemma4-12b-with-proj-ltx-2.5-bf16.safetensors": "ef7243612fdae7a75cb4d5cee9433e81380675fb6c213bd98ae74a9cd16561d1",
+  "loras/ltx-2.5-22b-distilled-lora-450-bf16.safetensors": "86370bbf79a9eb4edaa158907e2b48a5188fe4c5dc8ce30c7eb8f2f131a9bbf5",
+  "vae/ltx-2.5-video-vae-bf16.safetensors": "847e14ca7f3355debca0cea4eaa24ac0fbcdf0061da054ac89ca638a869ddba3",
+  "vae/ltx-2.5-audio-vae-bf16.safetensors": "c52733d37f6a7fb7949c3dc0fb468c6cb2169e4d836983a73babb9f0d54837a5",
+  "latent_upscale_models/ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors": "eb5a71fe4068ee87ccdb1c3aa635e547ca76bd2d30ae20ae889f2c325c0677e8",
+  "lora_weights_step_02800.safetensors": "e568532552f82d36355375b45f41cdcc63f9ab11f454bd26fb2cdecbe4993761",
+  "clay2real-gt676-r32.safetensors": "73d7fd7c6d46a0a24dd1ff5182ea51dbda18d799373ea2b1db79076390ed5e54",
+  "student_upd_00010.safetensors": "875828f267510bcdf18580ddf48dcc5f035776c71e056c9fe2d27fe3a2b00148",
+  "taeltx2_3_wide.pth": "007788e6b9cb7f77e8589ae30ba7456b119d38b0d017e1d349c1c1d11e3d6339"
+}

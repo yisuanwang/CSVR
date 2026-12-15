@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "csvr"
+version = "0.1.0"
+description = "Executable world simulation and causal video rendering"
+readme = "README.md"
+license = "LicenseRef-CSVR-Academic-Research-Only"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "patches/LTX-LICENSE", "csvr/third_party/taehv/LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["av>=14", "numpy>=1.24", "Pillow>=10"]
+
+[project.optional-dependencies]
+world = ["mujoco>=3.3,<4"]
+compiler = ["torch", "transformers>=5", "accelerate"]
+
+[project.urls]
+Project = "https://yisuanwang.github.io/CSVR"
+
+[project.scripts]
+csvr-world = "csvr.worlds.execute:main"
+csvr-generate = "csvr.worlds.generate:main"
+csvr-render = "csvr.render:main"
+csvr-adapt = "csvr.training.adapt:main"
+csvr-distill = "csvr.training.distill:main"
+
+[tool.setuptools.packages.find]
+include = ["csvr*"]
+
+[tool.setuptools.package-data]
+"csvr" = ["player.html"]
+"csvr.worlds" = ["compiler-prompt.txt"]
+"csvr.training" = ["configs/*.yaml", "configs/*.json"]
+"csvr.third_party.taehv" = ["LICENSE"]

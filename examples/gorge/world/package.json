@@ -1,0 +1,18 @@
+{
+  "name": "csvr-gorge",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild game.js --bundle --format=esm --target=es2022 --outfile=build/app.js",
+    "start": "esbuild game.js --bundle --format=esm --target=es2022 --outfile=build/app.js --servedir=. --serve=127.0.0.1:8000",
+    "capture": "node capture.mjs"
+  },
+  "dependencies": {
+    "three": "0.171.0",
+    "@dimforge/rapier3d-compat": "0.21.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.62.1"
+  }
+}

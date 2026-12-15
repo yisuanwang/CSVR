@@ -1,0 +1,238 @@
+{
+  "schema": "rtwm.typed-world.v1",
+  "supported": true,
+  "gravity": 9.81,
+  "camera": {
+    "eye": [
+      1.5,
+      -1.75,
+      1.05
+    ],
+    "target": [
+      0,
+      0,
+      0.24
+    ],
+    "fov": 41
+  },
+  "objects": [
+    {
+      "id": "worktop",
+      "shape": "box",
+      "mode": "fixed",
+      "size": [
+        2.1,
+        0.95,
+        0.15
+      ],
+      "xy": [
+        0,
+        0
+      ],
+      "support": "ground",
+      "gap": 0,
+      "yaw": 0,
+      "mass": 10,
+      "friction": 0.5,
+      "restitution": 0.04,
+      "rgb": [
+        0.36,
+        0.29,
+        0.2
+      ]
+    },
+    {
+      "id": "puck",
+      "shape": "cylinder",
+      "mode": "free",
+      "size": [
+        0.12,
+        0.12,
+        0.13
+      ],
+      "xy": [
+        -0.65,
+        0
+      ],
+      "support": "worktop",
+      "gap": 0,
+      "yaw": 0,
+      "mass": 0.38,
+      "friction": 0.5,
+      "restitution": 0.04,
+      "rgb": [
+        0.2,
+        0.4,
+        0.62
+      ]
+    },
+    {
+      "id": "tile0",
+      "shape": "box",
+      "mode": "free",
+      "size": [
+        0.042,
+        0.16,
+        0.3
+      ],
+      "xy": [
+        -0.36,
+        0
+      ],
+      "support": "worktop",
+      "gap": 0,
+      "yaw": 0,
+      "mass": 0.105,
+      "friction": 0.5,
+      "restitution": 0.04,
+      "rgb": [
+        0.78,
+        0.42,
+        0.2
+      ]
+    },
+    {
+      "id": "tile1",
+      "shape": "box",
+      "mode": "free",
+      "size": [
+        0.042,
+        0.16,
+        0.3
+      ],
+      "xy": [
+        -0.215,
+        0
+      ],
+      "support": "worktop",
+      "gap": 0,
+      "yaw": 0,
+      "mass": 0.105,
+      "friction": 0.5,
+      "restitution": 0.04,
+      "rgb": [
+        0.78,
+        0.42,
+        0.2
+      ]
+    },
+    {
+      "id": "tile2",
+      "shape": "box",
+      "mode": "free",
+      "size": [
+        0.042,
+        0.16,
+        0.3
+      ],
+      "xy": [
+        -0.07,
+        0
+      ],
+      "support": "worktop",
+      "gap": 0,
+      "yaw": 0,
+      "mass": 0.105,
+      "friction": 0.5,
+      "restitution": 0.04,
+      "rgb": [
+        0.78,
+        0.42,
+        0.2
+      ]
+    },
+    {
+      "id": "tile3",
+      "shape": "box",
+      "mode": "free",
+      "size": [
+        0.042,
+        0.16,
+        0.3
+      ],
+      "xy": [
+        0.075,
+        0
+      ],
+      "support": "worktop",
+      "gap": 0,
+      "yaw": 0,
+      "mass": 0.105,
+      "friction": 0.5,
+      "restitution": 0.04,
+      "rgb": [
+        0.78,
+        0.42,
+        0.2
+      ]
+    },
+    {
+      "id": "tile4",
+      "shape": "box",
+      "mode": "free",
+      "size": [
+        0.042,
+        0.16,
+        0.3
+      ],
+      "xy": [
+        0.22,
+        0
+      ],
+      "support": "worktop",
+      "gap": 0,
+      "yaw": 0,
+      "mass": 0.105,
+      "friction": 0.5,
+      "restitution": 0.04,
+      "rgb": [
+        0.78,
+        0.42,
+        0.2
+      ]
+    },
+    {
+      "id": "tile5",
+      "shape": "box",
+      "mode": "free",
+      "size": [
+        0.042,
+        0.16,
+        0.3
+      ],
+      "xy": [
+        0.365,
+        0
+      ],
+      "support": "worktop",
+      "gap": 0,
+      "yaw": 0,
+      "mass": 0.105,
+      "friction": 0.5,
+      "restitution": 0.04,
+      "rgb": [
+        0.78,
+        0.42,
+        0.2
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "kind": "push",
+      "body": "puck",
+      "start": 0.6,
+      "end": 0.8,
+      "force": [
+        9.0,
+        0,
+        0
+      ],
+      "torque": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

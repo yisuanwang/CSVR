@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CSVR · Generated stream</title><style>
+body{max-width:980px;margin:4vh auto;padding:0 16px;background:#101a1c;color:#e0e8e5;font:16px system-ui,sans-serif}video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#0b1112}h1{font:500 2rem Georgia,serif}output{display:block;margin:.7rem 0}
+</style></head><body><h1>Generated stream</h1><video id="screen" controls autoplay muted playsinline></video><output id="status" role="status">Waiting for the first generated chunk</output><script>
+const video = document.querySelector('#screen'), status = document.querySelector('#status');
+let next = 0;
+async function advance() {
+  const file = 'chunk_' + String(next).padStart(4,'0') + '.mp4';
+  try {
+    const response = await fetch(file,{method:'HEAD',cache:'no-store'});
+    if(response.ok) {
+      status.textContent = 'Generated chunk ' + (next + 1);
+      next++; video.src = file;
+      video.play().catch(() => {status.textContent += ' · Press play to continue';});
+      return;
+    }
+    if((await fetch('run.json',{method:'HEAD',cache:'no-store'})).ok) {
+      status.textContent = 'Stream complete'; return;
+    }
+  } catch {status.textContent = 'Reconnecting to the stream';}
+  setTimeout(advance,350);
+}
+video.addEventListener('ended',advance);
+advance();
+</script></body></html>

@@ -1,0 +1,15 @@
+# Component licenses and credits
+
+The original CSVR implementation and authored worlds are provided for non-commercial academic research under the [CSVR Academic Research License](LICENSE). Any separately obtained checkpoint remains subject to its distribution terms.
+
+| Material | Source and terms |
+| --- | --- |
+| LTX-2.5 runtime, trainer and split model files | Lightricks Ltd. The scene and renderer code integrates with LTX-2.5. The LTX-2.x Community License Agreement governs LTX-2.x and its derivatives, including Section 4 and Attachment A in full. The trainer patch adds distributed synchronization, scheduler and checkpoint fixes. The complete agreement is included with the patch. [Upstream revision](https://github.com/Lightricks/LTX-2/tree/400fd31054597515f47125691032c04b1c3ee24e) · [Full agreement](patches/LTX-LICENSE) |
+| Cached decoder implementation in csvr/third_party/taehv | © 2025 Ollin Boer Bohan, MIT. The released Python module is reproduced verbatim. CSVR invokes it through its own incremental decoder. [Source and optional decoder weights](https://github.com/madebyollin/taehv/tree/32ac0146b11007cda5a57b60a3b35653361fb8a4) · [MIT license](csvr/third_party/taehv/LICENSE) |
+| Gorge crew model and animation | © 2017 Cesium, CC BY 4.0. The shipped binary derives from CesiumMan. The scene changes the crew colors, poses and animation timing. The original Cesium logo is a separate mark, © 2015 Cesium. [Model and original notices](https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/Models/CesiumMan/README.md) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Concrete, timber and rust surfaces | Poly Haven. *Concrete Floor Worn 02* by Dimitrios Savva, *Wood Planks Grey* by Rob Tuytel and *Rusty Metal 04* by Amal Kumar. The scene uses resized color maps. [Concrete](https://polyhaven.com/a/concrete_floor_worn_02) · [Timber](https://polyhaven.com/a/wood_planks_grey) · [Rust](https://polyhaven.com/a/rusty_metal_04) · [CC0 asset terms](https://polyhaven.com/license) |
+| JavaScript simulation and rendering | npm installs Three.js and Rapier under their published package licenses. The lockfile records versions and integrity values. [Three.js](https://github.com/mrdoob/three.js) · [Rapier](https://github.com/dimforge/rapier.js) |
+
+The project-generated gorge recording and student video depict the attributed scene. Its supplied appearance anchor was generated with MiniMax H3 Image. The tabletop example uses procedural primitives. The Physics-IQ CSV contains measurements from the authors' evaluation. Obtain the original benchmark media and official evaluator from their authors. [MiniMax H3 Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image) · [Physics-IQ](https://physics-iq.github.io/)
+
+The project film was composed with Remotion from recorded simulations and neural replays. English narration was synthesized locally with Kokoro using the af_heart voice. The public distribution contains the finished film and captions. Speech and video model files are distributed separately.

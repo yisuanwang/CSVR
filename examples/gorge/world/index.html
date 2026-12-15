@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gorge crossing · CSVR</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101a1c;color:#e0e8e5;font:16px/1.45 system-ui,sans-serif}
+main{max-width:960px;margin:3vh auto;padding:0 18px}h1{font-family:Georgia,serif;font-size:2rem;font-weight:500;margin:0}
+canvas{display:block;width:100%;aspect-ratio:960/544;margin:12px 0;background:#1c3031}nav{display:flex;gap:8px;flex-wrap:wrap}
+button{background:#d9e7e1;border:0;border-radius:5px;color:#16342c;font:inherit;padding:.4em .75em;cursor:pointer}
+button:focus-visible{outline:3px solid orange}output{display:block;margin:.65em 0}p{margin:.3em 0 .8em}
+</style></head><body><main><h1>Gorge crossing</h1>
+<p>Player A arms the bridge. Player B releases and checks the landing. Player A can then cross.</p>
+<canvas aria-label="Current player's view"></canvas>
+<nav aria-label="Simulation controls"><button data-action="arm">A · Arm</button><button data-action="release">B · Release</button><button data-action="confirm">B · Confirm landing</button><button data-action="cross">A · Cross</button><button id="view">Switch player</button><button id="restart">Restart</button></nav>
+<output role="status" id="status">Loading the world…</output></main><script type="module" src="./build/app.js"></script></body></html>

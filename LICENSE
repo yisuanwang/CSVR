@@ -1,0 +1,46 @@
+CSVR Academic Research License
+Version 1.0
+
+Copyright (c) 2026 the CSVR contributors.
+
+1. Scope
+
+This license covers the original CSVR source code, scene programs, documentation
+and example materials identified as such in this distribution. The licensors
+grant rights only in material they control. The third-party components and
+separately obtained models identified in THIRD_PARTY_NOTICES.md are subject to
+their respective terms. For LTX-2.x and its derivatives the full LTX-2.x Community
+License Agreement, including Section 4 and Attachment A, applies and governs use
+and redistribution. Nothing here reduces any upstream obligation.
+
+2. Grant for non-commercial academic research
+
+The copyright holders grant you a worldwide, royalty-free, non-exclusive
+license to use, copy and modify the covered material solely for non-commercial
+academic research. You may reproduce experiments, benchmark methods, collaborate
+on research, and publish or present research results. You may share copies and
+modifications for the same purpose, provided you retain this license, the
+copyright and attribution notices, and identify any modifications you make.
+Recipients receive the same permissions and must observe these conditions.
+
+Non-commercial academic research means scholarly investigation intended to
+advance knowledge, undertaken without the purpose of commercial advantage or
+monetary compensation for use of the material. Ordinary academic salaries and
+research grants are compatible with this purpose when the use itself meets
+these conditions.
+
+3. Other uses
+
+Product development, integration into a commercial product or service, paid
+consulting using the material, and internal evaluation for commercial deployment
+require prior written permission from the applicable rights holders. All rights
+outside the stated grant are reserved. The project page provides the project
+contact route at https://yisuanwang.github.io/CSVR.
+
+4. Warranty and liability
+
+The material is provided "as is", without warranties of any kind, express or
+implied, including merchantability, fitness for a particular purpose and
+non-infringement. To the extent permitted by applicable law, the copyright
+holders and contributors shall have no liability for claims or damages arising
+from use of the material.
