@@ -71,11 +71,9 @@ csvr-world outputs/withheld.json outputs/withheld --settle
 
 ### Download weights
 
-> **Release status** · CSVR weights are pending upload. The commands below apply once the files appear on Hugging Face.
-
 CSVR uses three rank-32 LoRA adapters. The [model card](https://huggingface.co/yisuanwang/CSVR) explains which one to use for each task. The [LTX-2.5 base files](https://huggingface.co/Lightricks/LTX-2.5) are distributed separately. Use the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/guides/cli) from the CSVR repository root. Install it with `python -m pip install "huggingface_hub>=1.0"` if `hf` is missing. If access is restricted, sign in with `hf auth login` using an account that has access to the repository.
 
-**Drawbridge replay** · Download the step 2,800 adapter and license (about 312 MiB).
+**Drawbridge replay** · Download the [step 2,800 adapter](https://huggingface.co/yisuanwang/CSVR/blob/main/lora_weights_step_02800.safetensors) and its [license](https://huggingface.co/yisuanwang/CSVR/blob/main/LICENSE) (about 312 MiB).
 
 ```sh
 export CSVR_ADAPTERS="$PWD/weights/CSVR"
@@ -84,7 +82,7 @@ hf download yisuanwang/CSVR lora_weights_step_02800.safetensors LICENSE \
 export CSVR_ADAPTER="$CSVR_ADAPTERS/lora_weights_step_02800.safetensors"
 ```
 
-**All three adapters** · To include the distilled student and the training teacher (about 937 MiB total), download the full repository and verify the checksums on Linux.
+**All three adapters** · The full download (about 937 MiB) includes the [distilled student](https://huggingface.co/yisuanwang/CSVR/blob/main/student_upd_00010.safetensors) and the [training teacher](https://huggingface.co/yisuanwang/CSVR/blob/main/clay2real-gt676-r32.safetensors). Use `sha256sum` to verify all three [SHA-256 checksums](https://huggingface.co/yisuanwang/CSVR/blob/main/SHA256SUMS) on Linux.
 
 ```sh
 export CSVR_ADAPTERS="$PWD/weights/CSVR"

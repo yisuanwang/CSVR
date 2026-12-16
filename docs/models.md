@@ -32,8 +32,6 @@ git sparse-checkout set --no-cone '/*' '!/docs/*' '/docs/*.md' '/docs/model-file
 
 [Hugging Face weights](https://huggingface.co/yisuanwang/CSVR) · [Project and demo](https://yisuanwang.github.io/CSVR/#film) · [GitHub](https://github.com/yisuanwang/CSVR) · [arXiv 2612.25010](https://arxiv.org/abs/2612.25010)
 
-> **Release status** · CSVR weights are pending upload. The commands below apply once the files appear on Hugging Face.
-
 Use the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/guides/cli) from the CSVR repository root. Install it with `python -m pip install "huggingface_hub>=1.0"` if `hf` is missing. If access is restricted, sign in with `hf auth login` using an account that has access to the repository.
 
 ### LTX-2.5 base files
@@ -56,9 +54,9 @@ hf download Lightricks/LTX-2.5 \
 
 | File | Purpose |
 | --- | --- |
-| `lora_weights_step_02800.safetensors` | Causal adapter at step 2,800. Use this for the drawbridge example. |
-| `student_upd_00010.safetensors` | Alternative causal student after teacher-velocity distillation. Select this in place of the step 2,800 adapter. |
-| `clay2real-gt676-r32.safetensors` | Bidirectional appearance teacher for training with a supervision strength of 1.2. |
+| [`lora_weights_step_02800.safetensors`](https://huggingface.co/yisuanwang/CSVR/blob/main/lora_weights_step_02800.safetensors) | Causal adapter at step 2,800. Use this for the drawbridge example. |
+| [`student_upd_00010.safetensors`](https://huggingface.co/yisuanwang/CSVR/blob/main/student_upd_00010.safetensors) | Alternative causal student after teacher-velocity distillation. Select this in place of the step 2,800 adapter. |
+| [`clay2real-gt676-r32.safetensors`](https://huggingface.co/yisuanwang/CSVR/blob/main/clay2real-gt676-r32.safetensors) | Bidirectional appearance teacher for training with a supervision strength of 1.2. |
 
 For the drawbridge example, download one adapter (about 312 MiB).
 
