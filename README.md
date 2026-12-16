@@ -1,14 +1,34 @@
-# CSVR
+# CSVR: Code as a World Simulator, Video Models as Real-Time Renderers
 
-**Code as a World Simulator, Video Models as Real-Time Renderers**
+[**arXiv 2612.25010**](https://arxiv.org/abs/2612.25010) · [Project page](https://yisuanwang.github.io/CSVR/) · [Watch the demo (2:44)](https://yisuanwang.github.io/CSVR/#film) · [Main results](#main-results) · [Quick setup](#quick-setup) · [BibTeX](#citation)
 
-[Project](https://yisuanwang.github.io/CSVR/) · [Paper and appendix](https://yisuanwang.github.io/CSVR/latest.pdf) · [Narrated film](https://yisuanwang.github.io/CSVR/#film) · [Four-player replay](https://yisuanwang.github.io/CSVR/crew/) · [Physical responses](https://yisuanwang.github.io/CSVR/responses/) · [Experiments](https://yisuanwang.github.io/CSVR/experiments.html)
+[![A drawbridge lowers beside a player. The simulator's coarse RGB view is on the left and the synchronized CSVR video is on the right.](docs/preview.gif)](https://yisuanwang.github.io/CSVR/#film)
 
-[![Watch two players operate a spillway in the CSVR film](docs/film.jpg)](https://yisuanwang.github.io/CSVR/#film)
+**One simulation drives every camera.** When players lower a drawbridge, the simulator tracks the deck, its contacts and each player’s pose. Each camera projects that shared state into a shaded coarse RGB video. A causal LTX-2.5 renderer adds detail using the current guide, the first frame and a short history for that view.
 
-Two players lower a bridge. When the deck lands, both can cross. CSVR stores the bridge, its contacts and the player poses in one executable simulation. Each camera renders a shaded coarse RGB guide from that state. A causal LTX-2.5 student turns each guide into video, using a first frame to set the appearance.
+[Bridge source](examples/gorge/world/) · [Coarse RGB](examples/gorge/guide.mp4) · [First frame](examples/gorge/anchor.png) · [Rendered video](examples/gorge/student.mp4) · [Four-player replay](https://yisuanwang.github.io/CSVR/crew/) · [Physical responses](https://yisuanwang.github.io/CSVR/responses/)
 
-**Try the bridge example** · [Source world](examples/gorge/world/) · [RGB guide](examples/gorge/guide.mp4) · [Appearance anchor](examples/gorge/anchor.png) · [Student video](examples/gorge/student.mp4)
+## Main results
+
+| Experiment | What we measured | Result |
+| --- | --- | --- |
+| [Motion fidelity · Table S89](https://yisuanwang.github.io/CSVR/latest.pdf#page=126) | Motion endpoint error across six worlds, at sites where two simulator renders agree. Lower is better. | **0.70 px** with shaded coarse RGB, 0.87 with white mesh and 1.03 with a structural proxy. |
+| [WorldDraft · Table S149](https://yisuanwang.github.io/CSVR/latest.pdf#page=176) | How often the true timing ranks first among 15 offsets against a separate render. | **40/48** scenes with Simulation guides and **19/48** with Abstract guides. |
+| [Off-screen actions · Table 3](https://yisuanwang.github.io/CSVR/latest.pdf#page=6) | After the camera returns to a shifted viewpoint, a controller must respond correctly to both outcomes using only displayed frames. | **7/8** settings with current RGB, 0/8 with frozen object poses and 8/8 with white mesh. |
+| [Live control · Table 2](https://yisuanwang.github.io/CSVR/latest.pdf#page=6) | The controller must issue the correct command within four seconds and the shuttle must then travel at least 0.90 m. | **12/12** trials with early guide priority, 8/12 with uniform weighting and 5/12 with continued priority. EdenLive completed 12/12. |
+| [Four players · Table S160](https://yisuanwang.github.io/CSVR/latest.pdf#page=195) | At full chroma, both cameras must show the correct suit color for the same player and time in both the original and color-swapped replays. | **54.3%** with early guide priority (4, 4, 1) versus 9.5% with uniform weighting (1, 1, 1). This is an exploratory cue test. |
+| [Physics-IQ Original · Tables S115–S117](https://yisuanwang.github.io/CSVR/latest.pdf#page=149) | Prediction from one image across 66 experiments and 198 views. Higher is better. | **30.87** for CSVR, 30.08 for pretrained LTX-2.5 and 22.48 for EdenLive. The paired 95% interval for the difference from LTX-2.5 includes zero. |
+
+Updating the object pose lets the controller act on changes it missed. Shading helps recover fine motion, while white mesh also conveys the clearance needed to act.
+
+### Rendering speed
+
+| Protocol | Hardware | Measurement |
+| --- | --- | --- |
+| [Paced browser playback · Table S53](https://yisuanwang.github.io/CSVR/latest.pdf#page=80) | 1 × H800, two denoising steps, 24 FPS input | **24.01 FPS** presented, with a median frame age of **1.62 s** from guide publication. |
+| [Pre-encoded guides · Table 1b](https://yisuanwang.github.io/CSVR/latest.pdf#page=6) | 2 × H800, three denoising steps | **25.45 FPS** with pipelined execution versus 14.04 FPS with sequential decoding. This measures throughput with guides already encoded. |
+
+The bridge GIF shows a recorded three-step replay. The timing measurements come from separate runs. [Browse all experiments](https://yisuanwang.github.io/CSVR/experiments.html) · [Reproduce two results without weights](#reproduce-the-results)
 
 **Developer guides** · [Model files](docs/models.md) · [Training](docs/training.md) · [Live multiplayer](docs/multiplayer.md)
 
@@ -63,15 +83,7 @@ The renderer publishes individual chunk MP4s, a continuous `video.mp4`, a browse
 
 The guide may also be a directory of **arriving** JPEGs. The renderer waits for each frame, encodes the current guide once per chunk, and commits target/reference keys and values on the final denoising step. The three-step profile weights the current reference as four, four and one copy across the three denoising steps. Its cache keeps two pinned chunks and a five-chunk window including the current chunk. [Live capture and observer controls](docs/multiplayer.md)
 
-## What the measurements cover
-
-| Experiment | Result |
-| --- | --- |
-| Shaded RGB, white mesh and structural proxy | Motion endpoint errors of 0.70, 0.87 and 1.03 pixels respectively, evaluated across six worlds at sites where two simulator renders agree |
-| Paced playback on one H800 | The two-step renderer presents 24.01 frames per second with a median frame age of 1.62 seconds |
-| Pipelined generation on two H800s | With pre-encoded guides, the renderer delivers 25.45 frames per second |
-
-The bridge video is a recorded three-step replay. The playback measurements above come from separate runs. The four-player examples show synchronized replays from a shared simulation.
+## Reproduce the results
 
 ### Reproduce the four-player comparisons
 
@@ -84,6 +96,8 @@ The script reconstructs Tables S160 and S161 from the included counts and measur
 Table S161 separates the harbor trial used to select a chroma level, five held-out scene and seed pairs, and a repeat with a fresh seed. In the files, 'pool', 'tide' and 'lift' denote the pool, harbor and high toss. 'soft' denotes 55% chroma and 'vivid' denotes 130%.
 
 ### Reproduce the Physics-IQ table
+
+This script requires NumPy, included by the [quick setup](#quick-setup).
 
 ```sh
 python benchmarks/physics_iq.py
@@ -105,6 +119,27 @@ The command recomputes the published Physics-IQ Original scores from all 66 expe
 ## Release verification
 
 On one H800 the bundled replay decoded 329 generated frames at 960 × 544. In a separate 41-frame closed-loop check, the controller decoded a generated chunk before issuing each of two commands. The actions reached the world at source frames 9 and 25, and the solver released the bridge at frame 31. A single-pair integration test completed one causal-adaptation update and one teacher-velocity update, and both saved adapters reloaded. The paired tabletop control left the final domino stationary, while the push moved it about 0.24 m.
+
+## Citation
+
+If you use CSVR in your research, please cite the [paper](https://arxiv.org/abs/2612.25010). [Download BibTeX](https://yisuanwang.github.io/CSVR/CSVR.bib)
+
+```bibtex
+@misc{chen2026csvr,
+  title = {{CSVR}: Code as a World Simulator, Video Models as Real-Time Renderers},
+  author = {Chen, Junhao and Zhang, Saining and Xiao, Weiqing and
+            Chen, Mingjin and Lyu, Yuanbo and Gui, Ke and
+            Zhang, Henghaofan and Sun, Mingze and Weng, Jiawei and
+            Luo, Renkai and Qian, Rui and Guo, Jiarui and
+            Dang, Zichen and Zhang, Zongzheng and Li, Chaojian and
+            Zhao, Hao},
+  year = {2026},
+  eprint = {2612.25010},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2612.25010}
+}
+```
 
 ## License
 

@@ -35,4 +35,46 @@ authors:
   family-names: Li
 - given-names: Hao
   family-names: Zhao
-url: https://yisuanwang.github.io/CSVR
+url: https://yisuanwang.github.io/CSVR/
+repository-code: https://github.com/yisuanwang/CSVR
+preferred-citation:
+  type: article
+  title: 'CSVR: Code as a World Simulator, Video Models as Real-Time Renderers'
+  authors:
+    - given-names: Junhao
+      family-names: Chen
+    - given-names: Saining
+      family-names: Zhang
+    - given-names: Weiqing
+      family-names: Xiao
+    - given-names: Mingjin
+      family-names: Chen
+    - given-names: Yuanbo
+      family-names: Lyu
+    - given-names: Ke
+      family-names: Gui
+    - given-names: Henghaofan
+      family-names: Zhang
+    - given-names: Mingze
+      family-names: Sun
+    - given-names: Jiawei
+      family-names: Weng
+    - given-names: Renkai
+      family-names: Luo
+    - given-names: Rui
+      family-names: Qian
+    - given-names: Jiarui
+      family-names: Guo
+    - given-names: Zichen
+      family-names: Dang
+    - given-names: Zongzheng
+      family-names: Zhang
+    - given-names: Chaojian
+      family-names: Li
+    - given-names: Hao
+      family-names: Zhao
+  journal: arXiv
+  volume: 'abs/2612.25010'
+  year: 2026
+  doi: 10.48550/arXiv.2612.25010
+  url: https://arxiv.org/abs/2612.25010

@@ -2,6 +2,7 @@
 *.csv text eol=lf
 *.mp4 binary
 *.jpg binary
+*.gif binary
 *.png binary
 *.webp binary
 *.glb binary

@@ -283,6 +283,19 @@ nav a:hover { color: var(--text); }
 .scores dt { font-size: .9rem; color: var(--muted); }
 .scores dd { font: 500 2rem/1.15 var(--heading); font-variant-numeric: tabular-nums; margin: .27rem 0 0; }
 .scores .best dd { color: var(--accent); }
+.results a { color: var(--accent); text-underline-offset: .2em; }
+.findings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3.75rem);
+  margin-top: 2rem;
+}
+.findings article { display: flex; flex-direction: column; gap: .72rem; color: var(--muted); }
+.findings h3 { color: var(--text); font: 500 1.4rem/1.25 var(--heading); }
+.findings .stat { color: var(--accent); font: 500 clamp(2.3rem, 3.6vw, 3.6rem)/1.1 var(--heading); }
+.findings .stat span { font: 400 1rem/1.4 var(--body); color: var(--muted); }
+.findings article > :last-child { margin-top: auto; }
+@media (max-width: 740px) { .findings { grid-template-columns: 1fr; } }
 .footer { padding: 2rem 0 2.8rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 
 @media (max-width: 960px) {

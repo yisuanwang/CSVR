@@ -25,7 +25,7 @@ Skip the large replay directories when you only need the implementation and exam
 ```sh
 git clone --depth 1 --filter=blob:none --sparse https://github.com/yisuanwang/CSVR.git
 cd CSVR
-git sparse-checkout set --no-cone '/*' '!/docs/*' '/docs/*.md' '/docs/model-files.json' '/docs/film.jpg'
+git sparse-checkout set --no-cone '/*' '!/docs/*' '/docs/*.md' '/docs/model-files.json' '/docs/preview.gif' '/docs/CSVR.bib'
 ```
 
 ## Model files

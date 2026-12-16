@@ -12,40 +12,74 @@ p{max-width:72ch;color:#cbdad9}.eyebrow{margin-top:3.3em;color:#a6dec6;font-size
 pre{background:#1c282b;padding:1.2rem;border-radius:12px;overflow:auto;font-size:14px;color:#e7f5ed;tab-size:2}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.grid a{display:block;border:1px solid #3b4748;padding:1.1rem;border-radius:12px}strong{color:white}footer{margin-top:3rem;border-top:1px solid #334141;font-size:.85rem}
 @media(max-width:680px){.grid{grid-template-columns:1fr}nav{gap:.7rem;font-size:14px}pre{font-size:13px}}
+.cite-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem 1.3rem;font-size:1rem}
+#citation{scroll-margin-top:1.3rem}
+#bibtex{white-space:pre-wrap;overflow-wrap:anywhere}
+#copy-bib{font:inherit;color:#101719;border:0;border-radius:6px;padding:.45rem .8rem;cursor:pointer;background:#9be3cd}
+#copy-bib:hover{background:#cbf2e1}
+#feedback{color:#cbdad9;font-size:.92rem}
 </style>
 </head>
 <body>
-<nav><a href="index.html">← CSVR</a><a href="index.html#film">Film</a><a href="experiments.html">Experiments</a><a href="latest.pdf">Paper</a></nav>
+<nav><a href="index.html">← CSVR</a><a href="index.html#film">Film</a><a href="experiments.html">Experiments</a><a href="https://arxiv.org/abs/2612.25010">arXiv</a><a href="#citation">Cite</a></nav>
 <main>
 <p class="eyebrow">CODE AND CITATION</p>
 <h1>Run an interaction.</h1>
 <p>A short push sends a puck into six dominoes. Run the contact simulation, replay the camera and inspect the saved states. This first example runs on a CPU without model weights.</p>
-<p id="repository">Start in the root of the CSVR source distribution. The setup below assumes Python 3.10 and a Linux host with Mesa OSMesa or EGL.</p>
-<pre id="setup">python -m venv .venv
+<p id="repository"><a href="https://github.com/yisuanwang/CSVR">View CSVR on GitHub ↗</a></p>
+<p>If GitHub shows a 404, sign in with an account that has repository access. The setup below assumes Python 3.10 and a Linux host with Mesa OSMesa or EGL.</p>
+<pre id="setup">git clone --depth 1 https://github.com/yisuanwang/CSVR.git
+cd CSVR
+python -m venv .venv
 . .venv/bin/activate
 python -m pip install -e '.[world]'
 csvr-world examples/tabletop/domino.json outputs/push --settle</pre>
 <p>Open <code>outputs/push/guide.mp4</code> to inspect the shaded RGB guide. The compressed state log records contact events, poses and velocities. Remove the push in the scene description and rerun the simulation to see which events depend on that input.</p>
 <h2>Render each camera</h2>
-<p>For the bridge example, compare the guide with the included student video in <code>examples/gorge</code>. To generate a new stream, follow <code>docs/models.md</code> to install the pinned LTX packages and configure base weights and a CSVR adapter. Checkpoints are distributed separately.</p>
+<p>In the <a href="preview.gif">drawbridge preview</a>, the simulator and the renderer show the same moment side by side. The source videos are in <code>examples/gorge</code>. To generate a new stream, follow <a href="https://github.com/yisuanwang/CSVR/blob/main/docs/models.md">the model setup guide</a> to install the pinned LTX packages and configure base weights and a CSVR adapter. Checkpoints are distributed separately.</p>
 <div class="grid"><a href="crew/index.html#compare">Explore the four-camera replay →</a><a href="index.html#comparisons">Compare the rendered motions →</a></div>
-<h2>Cite the preprint</h2>
-<pre style="white-space:pre-wrap;overflow-wrap:anywhere">@misc{chen2026csvr,
+<section id="citation" aria-labelledby="cite-title">
+<h2 id="cite-title">Cite CSVR</h2>
+<p><a href="https://arxiv.org/abs/2612.25010">CSVR: Code as a World Simulator, Video Models as Real-Time Renderers</a><br>arXiv:2612.25010 · Computer Vision and Pattern Recognition · 2026</p>
+<div class="cite-actions">
+  <button type="button" id="copy-bib">Copy BibTeX</button>
+  <a href="CSVR.bib" download>Download .bib</a>
+  <a href="latest.pdf">Paper &amp; appendix</a>
+  <span role="status" id="feedback"></span>
+</div>
+<pre id="bibtex"><code>@misc{chen2026csvr,
   title = {{CSVR}: Code as a World Simulator, Video Models as Real-Time Renderers},
-  author = {Chen, Junhao and Zhang, Saining and Xiao, Weiqing and Chen, Mingjin and Lyu, Yuanbo and Gui, Ke and Zhang, Henghaofan and Sun, Mingze and Weng, Jiawei and Luo, Renkai and Qian, Rui and Guo, Jiarui and Dang, Zichen and Zhang, Zongzheng and Li, Chaojian and Zhao, Hao},
+  author = {Chen, Junhao and Zhang, Saining and Xiao, Weiqing and
+            Chen, Mingjin and Lyu, Yuanbo and Gui, Ke and
+            Zhang, Henghaofan and Sun, Mingze and Weng, Jiawei and
+            Luo, Renkai and Qian, Rui and Guo, Jiarui and
+            Dang, Zichen and Zhang, Zongzheng and Li, Chaojian and
+            Zhao, Hao},
   year = {2026},
-  url = {https://yisuanwang.github.io/CSVR}
-}</pre>
+  eprint = {2612.25010},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2612.25010}
+}</code></pre>
+</section>
 <footer>Original CSVR code is available for non-commercial academic research. Third-party components retain their own terms.</footer>
 </main>
 <script>
-if(location.hostname.endsWith('.github.io')){
- const path=location.pathname.split('/').filter(Boolean)[0],host=location.hostname.split('.')[0];
- const repo='https://github.com/'+host+'/'+path;
- const link=document.createElement('a');link.href=repo;link.textContent='Open the repository on GitHub ↗';
- document.getElementById('repository').before(link);
- document.getElementById('setup').prepend('git clone --depth 1 '+repo+'.git\ncd '+path+'\n');
-}
+const bib = document.querySelector('#bibtex');
+const feedback = document.querySelector('#feedback');
+document.querySelector('#copy-bib').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(bib.textContent);
+    feedback.textContent = 'BibTeX copied.';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(bib);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    feedback.textContent = 'BibTeX selected. Use your device’s Copy command.';
+  }
+});
 </script>
 </body>
 </html>
