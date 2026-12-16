@@ -73,7 +73,7 @@ csvr-world outputs/withheld.json outputs/withheld --settle
 
 > **Release status** · CSVR weights are pending upload. The commands below apply once the files appear on Hugging Face.
 
-The [CSVR model repository](https://huggingface.co/yisuanwang/CSVR) contains three rank-32 LoRA adapters. The [LTX-2.5 base files](https://huggingface.co/Lightricks/LTX-2.5) are distributed separately. Use the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/guides/cli) from the CSVR repository root. Install it with `python -m pip install "huggingface_hub>=1.0"` if `hf` is missing. For a restricted repository, request access on its model page and run `hf auth login`.
+CSVR uses three rank-32 LoRA adapters. The [model card](https://huggingface.co/yisuanwang/CSVR) explains which one to use for each task. The [LTX-2.5 base files](https://huggingface.co/Lightricks/LTX-2.5) are distributed separately. Use the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/guides/cli) from the CSVR repository root. Install it with `python -m pip install "huggingface_hub>=1.0"` if `hf` is missing. If access is restricted, sign in with `hf auth login` using an account that has access to the repository.
 
 **Drawbridge replay** · Download the step 2,800 adapter and license (about 312 MiB).
 

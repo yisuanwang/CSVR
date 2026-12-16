@@ -34,7 +34,7 @@ git sparse-checkout set --no-cone '/*' '!/docs/*' '/docs/*.md' '/docs/model-file
 
 > **Release status** · CSVR weights are pending upload. The commands below apply once the files appear on Hugging Face.
 
-Use the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/guides/cli) from the CSVR repository root. Install it with `python -m pip install "huggingface_hub>=1.0"` if `hf` is missing. For a restricted repository, request access on its model page and run `hf auth login`.
+Use the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/guides/cli) from the CSVR repository root. Install it with `python -m pip install "huggingface_hub>=1.0"` if `hf` is missing. If access is restricted, sign in with `hf auth login` using an account that has access to the repository.
 
 ### LTX-2.5 base files
 
