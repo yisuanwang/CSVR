@@ -30,26 +30,67 @@ git sparse-checkout set --no-cone '/*' '!/docs/*' '/docs/*.md' '/docs/model-file
 
 ## Model files
 
-Set `CSVR_BASE` to a directory containing the following relative paths. The public split release embeds text-encoder sidecars. The audio and upsampler paths are part of the upstream pipeline constructor even for the video-only example. The SHA-256 inventory includes the authors' tested model files. [LTX-2.5 weights](https://huggingface.co/Lightricks/LTX-2.5) · [Inventory](model-files.json)
+[Hugging Face weights](https://huggingface.co/yisuanwang/CSVR) · [Project and demo](https://yisuanwang.github.io/CSVR/#film) · [GitHub](https://github.com/yisuanwang/CSVR) · [arXiv 2612.25010](https://arxiv.org/abs/2612.25010)
 
-```text
-diffusion_models/ltx-2.5-22b-dev-transformer-bf16.safetensors
-text_encoders/gemma4-12b-with-proj-ltx-2.5-bf16.safetensors
-vae/ltx-2.5-video-vae-bf16.safetensors
-vae/ltx-2.5-audio-vae-bf16.safetensors
-loras/ltx-2.5-22b-distilled-lora-450-bf16.safetensors
-latent_upscale_models/ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors
+> **Release status** · CSVR weights are pending upload. The commands below apply once the files appear on Hugging Face.
+
+Use the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/guides/cli) from the CSVR repository root. Install it with `python -m pip install "huggingface_hub>=1.0"` if `hf` is missing. For a restricted repository, request access on its model page and run `hf auth login`.
+
+### LTX-2.5 base files
+
+The renderer needs six [upstream components](https://huggingface.co/Lightricks/LTX-2.5), including the audio VAE and spatial upscaler used by the pipeline constructor. The split release embeds the text encoder sidecars. The following command preserves the expected subdirectories. If you already have these files, set `CSVR_BASE` to their parent directory.
+
+```sh
+export CSVR_BASE="$PWD/weights/LTX-2.5"
+hf download Lightricks/LTX-2.5 \
+  diffusion_models/ltx-2.5-22b-dev-transformer-bf16.safetensors \
+  text_encoders/gemma4-12b-with-proj-ltx-2.5-bf16.safetensors \
+  loras/ltx-2.5-22b-distilled-lora-450-bf16.safetensors \
+  vae/ltx-2.5-video-vae-bf16.safetensors \
+  vae/ltx-2.5-audio-vae-bf16.safetensors \
+  latent_upscale_models/ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors \
+  --local-dir "$CSVR_BASE"
 ```
 
-| Task adapter | Role |
+### CSVR task adapters
+
+| File | Purpose |
 | --- | --- |
-| `clay2real-gt676-r32.safetensors` | Bidirectional appearance teacher. The velocity supervision uses strength 1.2. |
-| `lora_weights_step_02800.safetensors` | Causal adaptation checkpoint used in the gorge replay. Pass at strength 1 with the sampling adapter. |
-| `student_upd_00010.safetensors` | Causal student after the teacher-velocity continuation. It can be selected with the same rendering entry point. |
+| `lora_weights_step_02800.safetensors` | Causal adapter at step 2,800. Use this for the drawbridge example. |
+| `student_upd_00010.safetensors` | Alternative causal student after teacher-velocity distillation. Select this in place of the step 2,800 adapter. |
+| `clay2real-gt676-r32.safetensors` | Bidirectional appearance teacher for training with a supervision strength of 1.2. |
 
-The intended model repository is `yisuanwang/CSVR` on Hugging Face. The code repository contains no model weights. The student checksum in the inventory describes the distribution copy, which stores just the initialization filename. All tensor bytes match the training checkpoint.
+For the drawbridge example, download one adapter (about 312 MiB).
 
-The source distribution contains the code and a decoded reference output. The project task adapters require separately authorized access. Set `CSVR_ADAPTER` to a local adapter file you have obtained or trained. Use `csvr-adapt` and `csvr-distill` for independently prepared data. [Training](training.md)
+```sh
+export CSVR_ADAPTERS="$PWD/weights/CSVR"
+hf download yisuanwang/CSVR lora_weights_step_02800.safetensors LICENSE \
+  --local-dir "$CSVR_ADAPTERS"
+export CSVR_ADAPTER="$CSVR_ADAPTERS/lora_weights_step_02800.safetensors"
+```
+
+To get all adapters (about 937 MiB), the license, and the checksum manifest, run the full download instead.
+
+```sh
+export CSVR_ADAPTERS="$PWD/weights/CSVR"
+hf download yisuanwang/CSVR --local-dir "$CSVR_ADAPTERS"
+(cd "$CSVR_ADAPTERS" && sha256sum --check SHA256SUMS)
+export CSVR_ADAPTER="$CSVR_ADAPTERS/lora_weights_step_02800.safetensors"
+```
+
+Select a single causal adapter for inference. To try the distilled variant, set `CSVR_ADAPTER="$CSVR_ADAPTERS/student_upd_00010.safetensors"`. The [inventory](model-files.json) lists SHA-256 hashes for the distribution copies. The student stores the initialization filename in its metadata and preserves every training tensor byte. See the [training guide](training.md) for the teacher.
+
+### Run the example
+
+Use the same shell and working directory as the downloads.
+
+```sh
+csvr-render --weights "$CSVR_BASE" --adapter "$CSVR_ADAPTER" \
+  --guide examples/gorge/guide.mp4 --anchor examples/gorge/anchor.png \
+  --prompt-file examples/gorge/prompt.txt --out outputs/gorge --steps 3
+```
+
+### Optional cached decoding
 
 For cached decoding, download `taeltx2_3_wide.pth` from the pinned TAEHV revision and keep the original filename because the upstream loader identifies the architecture from it. Set `CSVR_TAE` to that file. The reference package also supports the upstream diffusion video decoder with one preceding latent and zero look-ahead. [TAEHV release](https://github.com/madebyollin/taehv/tree/32ac0146b11007cda5a57b60a3b35653361fb8a4)
 

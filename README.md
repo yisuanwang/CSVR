@@ -1,6 +1,6 @@
 # CSVR: Code as a World Simulator, Video Models as Real-Time Renderers
 
-[**arXiv 2612.25010**](https://arxiv.org/abs/2612.25010) · [Project page](https://yisuanwang.github.io/CSVR/) · [Watch the demo (2:44)](https://yisuanwang.github.io/CSVR/#film) · [Main results](#main-results) · [Quick setup](#quick-setup) · [BibTeX](#citation)
+[**arXiv 2612.25010**](https://arxiv.org/abs/2612.25010) · [Project page](https://yisuanwang.github.io/CSVR/) · [Hugging Face](https://huggingface.co/yisuanwang/CSVR) · [Download weights](#download-weights) · [Watch the demo (2:44)](https://yisuanwang.github.io/CSVR/#film) · [Main results](#main-results) · [Quick setup](#quick-setup) · [BibTeX](#citation)
 
 [![A drawbridge lowers beside a player. The simulator's coarse RGB view is on the left and the synchronized CSVR video is on the right.](docs/preview.gif)](https://yisuanwang.github.io/CSVR/#film)
 
@@ -69,9 +69,33 @@ python -c "import json; p=json.load(open('examples/tabletop/domino.json')); p['c
 csvr-world outputs/withheld.json outputs/withheld --settle
 ```
 
+### Download weights
+
+> **Release status** · CSVR weights are pending upload. The commands below apply once the files appear on Hugging Face.
+
+The [CSVR model repository](https://huggingface.co/yisuanwang/CSVR) contains three rank-32 LoRA adapters. The [LTX-2.5 base files](https://huggingface.co/Lightricks/LTX-2.5) are distributed separately. Use the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/guides/cli) from the CSVR repository root. Install it with `python -m pip install "huggingface_hub>=1.0"` if `hf` is missing. For a restricted repository, request access on its model page and run `hf auth login`.
+
+**Drawbridge replay** · Download the step 2,800 adapter and license (about 312 MiB).
+
+```sh
+export CSVR_ADAPTERS="$PWD/weights/CSVR"
+hf download yisuanwang/CSVR lora_weights_step_02800.safetensors LICENSE \
+  --local-dir "$CSVR_ADAPTERS"
+export CSVR_ADAPTER="$CSVR_ADAPTERS/lora_weights_step_02800.safetensors"
+```
+
+**All three adapters** · To include the distilled student and the training teacher (about 937 MiB total), download the full repository and verify the checksums on Linux.
+
+```sh
+export CSVR_ADAPTERS="$PWD/weights/CSVR"
+hf download yisuanwang/CSVR --local-dir "$CSVR_ADAPTERS"
+(cd "$CSVR_ADAPTERS" && sha256sum --check SHA256SUMS)
+export CSVR_ADAPTER="$CSVR_ADAPTERS/lora_weights_step_02800.safetensors"
+```
+
 ### Render a neural video
 
-Install the pinned LTX packages and obtain the split base files and an authorized CSVR adapter. With those paths set, run the paired example. The guide contains 329 frames (13.71 seconds), from the raised deck through release, landing and the start of the crossing. The first chunk produces nine RGB frames and each subsequent full chunk produces sixteen. [Model installation and weight inventory](docs/models.md)
+Follow the [renderer installation and LTX-2.5 download instructions](docs/models.md#model-files) to set `CSVR_BASE`. Keep `CSVR_ADAPTER` from the download step in the same shell. The guide contains 329 frames (13.71 seconds), from the raised deck through release, landing and the start of the crossing. The first chunk produces nine RGB frames and each subsequent full chunk produces sixteen. [Model installation and weight inventory](docs/models.md)
 
 ```sh
 csvr-render --weights "$CSVR_BASE" --adapter "$CSVR_ADAPTER" \
